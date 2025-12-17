@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f9; }
+        h2 { text-align: center; }
+        .form-box {
+            width: 400px; margin: auto; padding: 20px;
+            background: #fff; border: 1px solid #ccc; border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input {
+            width: 100%; padding: 8px; margin-top: 5px;
+            border: 1px solid #ccc; border-radius: 4px;
+        }
+        button {
+            margin-top: 15px; padding: 10px; width: 100%;
+            background: #28a745; color: white; border: none; border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background: #218838; }
+        .back {
+            display: block; text-align: center; margin-top: 15px;
+            text-decoration: none; color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Farmer Registration</h2>
+
+        <form method="post" action="{{ url_for('farmer_register') }}">
+            <label for="name">Full Name</label>
+            <input type="text" name="name" required>
+
+            <label for="username">Username</label>
+            <input type="text" name="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" name="password" required>
+
+            <label for="contact">Contact Number</label>
+            <input type="text" name="contact" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <a href="{{ url_for('farmer_login') }}" class="back">Back to Farmer Login</a>
+    </div>
+</body>
+</html>

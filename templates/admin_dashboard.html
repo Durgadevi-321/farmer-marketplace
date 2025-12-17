@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h2>Pending Farmer Approvals</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color:green;">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Action</th>
+        </tr>
+        {% for farmer in pending %}
+        <tr>
+            <td>{{ farmer.id }}</td>
+            <td>{{ farmer.username }}</td>
+            <td>
+                <form method="post" style="display:inline;">
+                    <input type="hidden" name="approve_id" value="{{ farmer.id }}">
+                    <button type="submit">Approve</button>
+                </form>
+                <form method="post" style="display:inline;">
+                    <input type="hidden" name="reject_id" value="{{ farmer.id }}">
+                    <button type="submit">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</body>
+</html>

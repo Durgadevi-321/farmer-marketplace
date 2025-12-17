@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Products</title>
+</head>
+<body>
+    <h2>Products Nearby</h2>
+    {% for product in products %}
+        <div style="border:1px solid black; margin:10px; padding:10px;">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" width="100"><br>
+            Name: {{ product.name }}<br>
+            Price: ₹{{ product.price }}<br>
+            Quantity: {{ product.quantity }}<br>
+            Contact: {{ product.contact }}<br>
+            <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                <input type="number" name="quantity" min="1" max="{{ product.quantity }}" required>
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+    {% endfor %}
+    <a href="{{ url_for('view_cart') }}">View Cart</a>
+</body>
+</html>

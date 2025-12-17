@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h2 { text-align: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+        th { background: #f2f2f2; }
+        button { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; }
+        .approve { background: #28a745; color: #fff; }
+        .approve:hover { background: #218838; }
+        .reject { background: #dc3545; color: #fff; }
+        .reject:hover { background: #b02a37; }
+        .logout { display: block; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Admin Panel - Farmer Approval</h2>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for farmer in farmers %}
+        <tr>
+            <td>{{ farmer[1] }}</td>
+            <td>{{ farmer[2] }}</td>
+            <td>{{ farmer[4] }}</td>
+            <td>{{ farmer[5] }}</td>
+            <td>
+                {% if farmer[5] == "pending" %}
+                    <form method="post" action="{{ url_for('approve_farmer', farmer_id=farmer[0]) }}" style="display:inline;">
+                        <button type="submit" class="approve">Approve</button>
+                    </form>
+                    <form method="post" action="{{ url_for('reject_farmer', farmer_id=farmer[0]) }}" style="display:inline;">
+                        <button type="submit" class="reject">Reject</button>
+                    </form>
+                {% else %}
+                    {{ farmer[5] | capitalize }}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="logout">
+        <a href="{{ url_for('logout_admin') }}">Logout</a>
+    </div>
+</body>
+</html>

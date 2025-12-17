@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Products</title>
+    <script>
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position){
+                fetch('/set_location', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude
+                    })
+                });
+            });
+        }
+    </script>
+</head>
+<body>
+    <h2>Nearby Products</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color:red;">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if session.get('role') == 'farmer' %}
+        <a href="{{ url_for('add_product') }}">Add Product</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% elif session.get('role') == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Farmer Login</a> |
+    {% endif %}
+    | <a href="{{ url_for('view_cart') }}">View Cart</a> |
+    <a href="{{ url_for('orders') }}">Orders</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Contact</th>
+            <th>Distance (km)</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>{{ product.contact }}</td>
+            <td>{{ product.distance }}</td>
+            <td>
+                {% if product.image %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}" width="80">
+                {% endif %}
+            </td>
+            <td>
+                <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post" style="margin-bottom:5px;">
+                    <input type="number" name="quantity" value="1" min="1" max="{{ product.quantity }}">
+                    <button type="submit">Add to Cart</button>
+                </form>
+                <form action="{{ url_for('place_order') }}" method="post">
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <input type="number" name="quantity" value="1" min="1" max="{{ product.quantity }}">
+                    <button type="submit">Order Now</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

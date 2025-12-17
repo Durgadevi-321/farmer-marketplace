@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Approve Farmer Registrations</title>
+</head>
+<body>
+    <h1>Pending Farmer Registrations</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <table border="1" cellpadding="5" cellspacing="0">
+            <tr>
+                <th>Username</th>
+                <th>Approve</th>
+            </tr>
+            {% for p in pending %}
+            <tr>
+                <td>{{ p[1] }}</td>
+                <td><input type="checkbox" name="approve" value="{{ p[0] }}"></td>
+            </tr>
+            {% endfor %}
+        </table><br>
+        <button type="submit">Approve Selected</button>
+    </form>
+
+    <p><a href="{{ url_for('nearby_products') }}">Back to Home</a></p>
+</body>
+</html>

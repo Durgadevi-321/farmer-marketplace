@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Products</title>
+</head>
+<body>
+    <h1>Nearby Products</h1>
+    <a href="{{ url_for('view_cart') }}">View Cart</a> |
+    <a href="{{ url_for('order_history') }}">My Orders</a>
+    <hr>
+    {% if products %}
+        <ul>
+        {% for p in products %}
+            <li>
+                <strong>{{ p.name }}</strong><br>
+                Price: ₹{{ p.price }}<br>
+                Quantity: {{ p.quantity }}<br>
+                Contact: {{ p.contact }}<br>
+                {% if p.image %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ p.image) }}" width="100">
+                {% endif %}
+                {% if p.quantity > 0 %}
+                    <form action="{{ url_for('add_to_cart', pid=p.id) }}" method="post">
+                        Quantity: <input type="number" name="quantity" value="1" min="1" max="{{ p.quantity }}">
+                        <button type="submit">Add to Cart</button>
+                    </form>
+                {% else %}
+                    <span>Out of Stock</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+</body>
+</html>

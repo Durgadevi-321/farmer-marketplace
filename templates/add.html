@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f8f8; padding: 20px; }
+        form { max-width: 500px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        input, label, button { display: block; width: 100%; margin-top: 10px; }
+        input, button { padding: 10px; }
+        button { background-color: green; color: white; border: none; cursor: pointer; margin-top: 20px; }
+        button:hover { background-color: darkgreen; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center;">Add New Product</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label for="name">Product Name:</label>
+        <input type="text" name="name" required>
+
+        <label for="image">Product Image:</label>
+        <input type="file" name="image" accept="image/*" required>
+
+        <label for="contact">Contact Number:</label>
+        <input type="text" name="contact" required>
+
+        <label for="quantity">Quantity (in units):</label>
+        <input type="number" name="quantity" min="1" required>
+
+        <label for="price">Price (₹):</label>
+        <input type="number" name="price" step="0.01" min="0" required>
+
+        <label for="lat">Latitude:</label>
+        <input type="text" name="lat" required>
+
+        <label for="lon">Longitude:</label>
+        <input type="text" name="lon" required>
+
+        <button type="submit">Add Product</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
+        h2 { text-align: center; margin-bottom: 20px; }
+        .orders-box {
+            width: 800px; margin: auto; padding: 20px;
+            border: 1px solid #ccc; border-radius: 6px;
+            background: #fff;
+        }
+        table {
+            width: 100%; border-collapse: collapse; margin-bottom: 20px;
+        }
+        th, td {
+            padding: 10px; border: 1px solid #ddd; text-align: center;
+        }
+        th { background: #f2f2f2; }
+        .back {
+            display: block; width: fit-content;
+            margin: auto; padding: 10px 20px;
+            border: none; border-radius: 4px;
+            background: #007bff; color: #fff;
+            text-decoration: none; text-align: center;
+        }
+        .back:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="orders-box">
+        <h2>Your Order History</h2>
+
+        {% if orders and orders|length > 0 %}
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Total Price (₹)</th>
+                <th>Date & Time</th>
+            </tr>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[2] }}</td>
+                <td>{{ order[3] }}</td>
+                <td>{{ order[4] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p style="text-align:center;">You have no previous orders.</p>
+        {% endif %}
+
+        <a href="{{ url_for('nearby_products') }}" class="back">Back to Home</a>
+    </div>
+</body>
+</html>

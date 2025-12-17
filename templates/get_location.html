@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detect Location</title>
+</head>
+<body>
+    <h2>Detecting your location...</h2>
+    <form id="locationForm" method="POST" action="/set_location">
+        <input type="hidden" name="lat" id="lat">
+        <input type="hidden" name="lon" id="lon">
+    </form>
+
+    <script>
+        navigator.geolocation.getCurrentPosition(function(position) {
+            document.getElementById('lat').value = position.coords.latitude;
+            document.getElementById('lon').value = position.coords.longitude;
+            document.getElementById('locationForm').submit();
+        }, function(error) {
+            alert("Location access denied. Please enable location and reload the page.");
+        });
+    </script>
+</body>
+</html>

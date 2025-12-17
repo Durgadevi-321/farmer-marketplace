@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+</head>
+<body>
+    <h1>Order History</h1>
+    {% if orders %}
+        {% for order in orders %}
+            <div>
+                <h3>Order ID: {{ order.id }}</h3>
+                <ul>
+                    {% for item in order.items %}
+                        <li>{{ item.name }} - {{ item.quantity }} x ₹{{ item.price }} = ₹{{ item.quantity * item.price }}</li>
+                    {% endfor %}
+                </ul>
+                <hr>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No orders yet.</p>
+    {% endif %}
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</body>
+</html>

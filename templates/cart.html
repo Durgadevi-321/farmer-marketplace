@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+    <h2>Your Cart</h2>
+    {% if cart %}
+        <table border="1">
+            <tr><th>Name</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+            {% for item in cart %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.price * item.quantity }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+        <h3>Grand Total: ₹{{ total }}</h3>
+        <form method="POST" action="{{ url_for('place_order') }}">
+            <button type="submit">Place Order</button>
+        </form>
+    {% else %}
+        <p>Cart is empty.</p>
+    {% endif %}
+    <a href="{{ url_for('view_products') }}">Continue Shopping</a>
+</body>
+</html>
